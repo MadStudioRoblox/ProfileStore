@@ -68,7 +68,7 @@ ProfileStore.
 
 - **API cleanup** - Function and variable names have been changed to be shorter and more conventional.
 
-- **`MetaTags` removed in favor of `Profile.LastSavedData`** - MetaTags has been a piece of data exclusively used to verify data that has been successfully saved to the DataStore. `Profile.LastSavedData` will also satisfy this purpose - every time `Profile.Data` is saved to the DataStore, `Profile.LastSavedData` will be updated with the version of `Profile.Data` that has been successfully saved to the DataStore.
+- **`MetaTags` replaced by `Profile.LastSavedData`** - MetaTags has been a piece of data exclusively used to verify data that has been successfully saved to the DataStore. `Profile.LastSavedData` will also satisfy this purpose - every time `Profile.Data` is saved to the DataStore, `Profile.LastSavedData` will be updated with the version of `Profile.Data` that has been successfully saved to the DataStore. For backwards compatibility, ProfileStore provides [`Profile:GetMetaTag()`](/ProfileStore/api/#getmetatag) and [`Profile:SetMetaTag()`](/ProfileStore/api/#setmetatag), which persist values to `Profile.MetaData.MetaTags`.
 
 - **New profile messaging system replacing `GlobalUpdates`** - GlobalUpdates was a complicated
 system for writing to profiles regardless of whether a server is currently running a session

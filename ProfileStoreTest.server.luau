@@ -733,6 +733,25 @@ task.spawn(function()
 		TestPass(`Test #6`, is_pass)
 		
 	end
+
+	-- Test #7: (MetaTags get/set)
+
+	do
+
+		local key = UniqueKey(7)
+
+		local profile = Store1:StartSessionAsync(key)
+		profile:SetMetaTag("legacy_tag", 123)
+		profile:EndSession()
+
+		local view_profile = Store1:GetAsync(key)
+		local is_pass = view_profile ~= nil and view_profile:GetMetaTag("legacy_tag") == 123
+
+		Store1:RemoveAsync(key)
+
+		TestPass(`Test #7`, is_pass)
+
+	end
 	
 	-- Cache test:
 	

@@ -791,6 +791,7 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
 						latest_data.Data = profile.Data
 						latest_data.RobloxMetaData = profile.RobloxMetaData
 						latest_data.UserIds = profile.UserIds
+						latest_data.MetaData.MetaTags = profile.MetaTags
 
 						if is_overwriting ~= true then
 
@@ -993,6 +994,9 @@ export type Profile<T> = {
 	MessageHandler: (self: any, fn: (message: JSONAcceptable, processed: () -> ()) -> ()) -> (),
 	Save: (self: any) -> (),
 	SetAsync: (self: any) -> (),
+
+	GetMetaTag: (self: any, tag_name: string) -> (any),
+	SetMetaTag: (self: any, tag_name: string, value: any) -> (),
 }
 
 export type VersionQuery<T> = {
@@ -1054,6 +1058,7 @@ function Profile.New(raw_data, key_info, profile_store, key, is_mock, session_to
 		RobloxMetaData = raw_data.RobloxMetaData or {},
 		UserIds = raw_data.UserIds or {},
 		KeyInfo = key_info,
+		MetaTags = raw_data.MetaData and raw_data.MetaData.MetaTags or {},
 
 		OnAfterSave = Signal.New(),
 		OnSave = Signal.New(),
@@ -1188,6 +1193,27 @@ function Profile:Save()
 	-- Perform save in new thread:
 	task.spawn(SaveProfileAsync, self)
 
+end
+
+function Profile:GetMetaTag(tag_name)
+	if type(tag_name) ~= "string" then
+		error(`[{script.Name}]: tag_name must be a string`)
+	elseif string.len(tag_name) == 0 then
+		error(`[{script.Name}]: Invalid tag_name`)
+	end
+
+	return self.MetaTags[tag_name]
+end
+
+
+function Profile:SetMetaTag(tag_name, value)
+	if type(tag_name) ~= "string" then
+		error(`[{script.Name}]: tag_name must be a string`)
+	elseif string.len(tag_name) == 0 then
+		error(`[{script.Name}]: Invalid tag_name`)
+	end
+
+	self.MetaTags[tag_name] = value
 end
 
 local ProfileStore: ProfileStoreModule = {

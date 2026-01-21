@@ -576,6 +576,23 @@ other functions passed to `Profile:MessageHandler()` and will broadcast the same
 be broadcasted to new functions passed to `Profile:MessageHandler()` and will continue to do so when a profile session is started
 another time (e.g. after a player joins the game again) until `processed()` is finally called.
 
+### :GetMetaTag()
+``` luau
+Profile:GetMetaTag(tag_name) --> value
+-- tag_name [string]
+```
+Returns a `MetaTag` value for the given tag name. This exists for backwards compatibility with ProfileService and stores
+tags in `Profile.MetaData.MetaTags` when the profile is saved.
+
+### :SetMetaTag()
+``` luau
+Profile:SetMetaTag(tag_name, value)
+-- tag_name [string]
+-- value [any]
+```
+Sets a `MetaTag` value for the given tag name. This does not modify `Profile.Data` and is intended for legacy integrations
+that previously relied on `MetaTags`.
+
 ### :Save()
 ``` luau
 Profile:Save()
