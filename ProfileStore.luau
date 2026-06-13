@@ -350,6 +350,19 @@ local UpdateQueue = { -- For stability sake, we won't do UpdateAsync calls for t
 	--]]
 }
 
+local DEFAULTS = {
+    AUTO_SAVE_PERIOD = 300,
+    LOAD_REPEAT_PERIOD = 10,
+    FIRST_LOAD_REPEAT = 5,
+    SESSION_STEAL = 40,
+    ASSUME_DEAD = 630,
+    START_SESSION_TIMEOUT = 120,
+    CRITICAL_STATE_ERROR_COUNT = 5,
+    CRITICAL_STATE_ERROR_EXPIRE = 120,
+    CRITICAL_STATE_EXPIRE = 120,
+    MAX_MESSAGE_QUEUE = 1000,
+}
+
 local function WaitInUpdateQueue(session_token) --> next_in_queue()
 
 	local is_first = false
@@ -937,6 +950,14 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
 
 end
 
+local function SafeSet(name, v)
+    if type(v) ~= "number" then
+        warn(`[{script.Name}]: SetConstant {name} ~> A number was expected, got {typeof(v)}; Resetting to default value of {DEFAULTS[name]}`)
+        return DEFAULTS[name]
+    end
+    return v
+end
+
 ----- Public -----
 
 --[[
@@ -1200,16 +1221,16 @@ local ProfileStore: ProfileStoreModule = {
 	DataStoreState = "NotReady", -- ("NotReady", "NoInternet", "NoAccess", "Access")
 
 	_constantSetters = {
-        AUTO_SAVE_PERIOD = function(v) AUTO_SAVE_PERIOD = v end,
-        LOAD_REPEAT_PERIOD = function(v) LOAD_REPEAT_PERIOD = v end,
-        FIRST_LOAD_REPEAT = function(v) FIRST_LOAD_REPEAT = v end,
-        SESSION_STEAL = function(v) SESSION_STEAL = v end,
-        ASSUME_DEAD = function(v) ASSUME_DEAD = v end,
-        START_SESSION_TIMEOUT = function(v) START_SESSION_TIMEOUT = v end,
-        CRITICAL_STATE_ERROR_COUNT = function(v) CRITICAL_STATE_ERROR_COUNT = v end,
-        CRITICAL_STATE_ERROR_EXPIRE = function(v) CRITICAL_STATE_ERROR_EXPIRE = v end,
-        CRITICAL_STATE_EXPIRE = function(v) CRITICAL_STATE_EXPIRE = v end,
-        MAX_MESSAGE_QUEUE = function(v) MAX_MESSAGE_QUEUE = v end,
+        AUTO_SAVE_PERIOD = function(v) AUTO_SAVE_PERIOD = SafeSet("AUTO_SAVE_PERIOD", v) end,
+        LOAD_REPEAT_PERIOD = function(v) LOAD_REPEAT_PERIOD = SafeSet("LOAD_REPEAT_PERIOD", v) end,
+        FIRST_LOAD_REPEAT = function(v) FIRST_LOAD_REPEAT = SafeSet("FIRST_LOAD_REPEAT", v) end,
+        SESSION_STEAL = function(v) SESSION_STEAL = SafeSet("SESSION_STEAL", v) end,
+        ASSUME_DEAD = function(v) ASSUME_DEAD = SafeSet("ASSUME_DEAD", v) end,
+        START_SESSION_TIMEOUT = function(v) START_SESSION_TIMEOUT = SafeSet("START_SESSION_TIMEOUT", v) end,
+        CRITICAL_STATE_ERROR_COUNT = function(v) CRITICAL_STATE_ERROR_COUNT = SafeSet("CRITICAL_STATE_ERROR_COUNT", v) end,
+        CRITICAL_STATE_ERROR_EXPIRE = function(v) CRITICAL_STATE_ERROR_EXPIRE = SafeSet("CRITICAL_STATE_ERROR_EXPIRE", v) end,
+        CRITICAL_STATE_EXPIRE = function(v) CRITICAL_STATE_EXPIRE = SafeSet("CRITICAL_STATE_EXPIRE", v) end,
+        MAX_MESSAGE_QUEUE = function(v) MAX_MESSAGE_QUEUE = SafeSet("MAX_MESSAGE_QUEUE", v) end,
     },
 }
 ProfileStore.__index = ProfileStore
