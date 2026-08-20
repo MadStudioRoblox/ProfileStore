@@ -1,7 +1,7 @@
 --[[
 MAD STUDIO
 
--[ProfileStoreTest]---------------------------------------
+-[ProfileStoreTest]--
 
 	Automatic testing of the PofileStore module
 	
@@ -10,7 +10,7 @@ MAD STUDIO
 local TEST_MOCK = false
 local PREFIX = "[PS_TEST]: "
 
------ Dependencies -----
+-- Dependencies --
 
 local ProfileStore
 
@@ -28,7 +28,7 @@ end
 local AUTO_SAVE_PERIOD = 10
 ProfileStore.SetConstant("AUTO_SAVE_PERIOD", AUTO_SAVE_PERIOD) -- Faster auto-save lets tests proceed faster
 
-----------
+--
 
 local ServerScriptService = game:GetService("ServerScriptService")
 local HttpService = game:GetService("HttpService")
